@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拉小百步英语记单词</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{--blue:#3478f6;--blue2:#1f5fc7;--green:#28b463;--green-dark:#1e9451;--red:#c91f2f;--orange:#ff9f43;--pink:#ff7eb6;--ink:#24324a;--soft:#63708a;--card:#ffffff;--line:#d8e6f5;--shadow:0 24px 60px rgba(36,70,125,.18)}
+*{box-sizing:border-box}html,body{min-height:100%}body{margin:0;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 18%,rgba(255,209,102,.30) 0 110px,transparent 111px),radial-gradient(circle at 88% 12%,rgba(116,199,236,.32) 0 130px,transparent 131px),radial-gradient(circle at 82% 86%,rgba(255,126,182,.22) 0 130px,transparent 131px),linear-gradient(160deg,#eaf6ff 0%,#f4f9ee 48%,#fff3e6 100%);display:flex;align-items:center;justify-content:center;padding:24px 20px}
+.app{position:relative;width:min(1320px,100%);background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:32px;overflow:hidden}.app:before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:linear-gradient(90deg,var(--blue),var(--orange),var(--pink),var(--green))}
+.top{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start;margin-bottom:26px}.brand{display:grid;justify-items:center;justify-self:center;align-items:center;text-align:center;gap:10px}.badge-img{width:104px;height:104px;object-fit:contain;border-radius:50%;box-shadow:0 8px 18px rgba(201,31,47,.16);background:#fff}.school{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap;color:#fff;background:linear-gradient(135deg,var(--red),#e94b59);border:1px solid var(--red)}.top-copy{display:grid;align-content:center;justify-items:start;min-height:104px}h1{margin:0 0 8px;font-size:38px;font-weight:900;color:var(--ink);letter-spacing:1px}.subtitle{margin:0;color:var(--soft);font-size:16px;line-height:1.7}.selectors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}.select-box label{display:block;font-size:13px;font-weight:700;color:var(--soft);margin-bottom:7px}select{width:100%;height:52px;padding:0 16px;border:1.5px solid var(--line);border-radius:16px;background:#fbfdff;color:var(--ink);font-size:15px;font-family:inherit;outline:none}select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(52,120,246,.12)}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:24px;align-items:stretch}.panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,#fffdf6,#f6fbff);padding:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}.side{display:grid;gap:18px}.question-type{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}.mode-btn{height:52px;border:1.5px solid var(--line);border-radius:999px;padding:0 18px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center}.mode-btn.active{background:linear-gradient(135deg,var(--green),var(--green-dark));border-color:var(--green);color:#fff;box-shadow:0 8px 16px rgba(40,180,99,.22)}
+.question-head{text-align:center;margin-bottom:18px}.hint{font-size:15px;color:var(--soft)}.zh{margin:10px 0 0;font-size:44px;font-weight:900;color:#2455a8}.word-card{min-height:92px;margin:0 0 22px;display:flex;align-items:center;justify-content:center;padding:18px 16px;border-radius:20px;background:#fff;border:1.5px dashed #ffd19a;color:var(--ink);font-size:36px;font-weight:900;letter-spacing:6px;word-break:break-all;box-shadow:0 8px 18px rgba(255,159,67,.12)}
+.answer-grid{display:grid;gap:18px}.options{display:grid;grid-template-columns:1fr 1fr;gap:16px}.option{min-height:60px;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:0 16px;font-size:22px;font-weight:800;color:var(--ink);cursor:pointer;transition:.16s;display:flex;align-items:center;justify-content:center;text-align:center}.option:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 16px rgba(52,120,246,.14)}.option.good{background:#e9f9ef;border-color:var(--green);color:var(--green-dark)}.option.bad{background:#ffecea;border-color:#e74c3c;color:#e74c3c}input[type=text]{width:100%;height:60px;padding:0 18px;font-size:24px;font-weight:700;border:1.5px solid #cfe3ff;border-radius:18px;background:#fff;color:var(--ink);outline:none;text-align:center;font-family:inherit}input[type=text]::placeholder{color:#8b98ab;font-weight:500}input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(52,120,246,.12)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}button{border:none;border-radius:999px;height:52px;padding:0 22px;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;color:#fff;transition:.16s;display:flex;align-items:center;justify-content:center}.btn-submit{background:linear-gradient(135deg,var(--green),var(--green-dark));box-shadow:0 10px 18px rgba(40,180,99,.25)}.btn-speak{background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 10px 18px rgba(52,120,246,.23)}button:hover{filter:brightness(1.04);transform:translateY(-2px)}button:active{transform:translateY(1px)}.message{min-height:28px;margin:2px 0 0;text-align:center;font-size:18px;font-weight:800}.good{color:var(--green-dark)}.bad{color:#e74c3c}
+.progress-row{display:grid;grid-template-columns:1fr auto;gap:8px 12px;color:var(--soft);font-size:14px;font-weight:700}.progress-track{grid-column:1/-1;height:10px;border-radius:999px;background:#edf2f7;overflow:hidden}.progress-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--green),#74c7ec);transition:width .45s}.tree-stage{display:grid;justify-items:center;gap:10px}.tree-img{width:100%;max-width:240px;aspect-ratio:1/1;object-fit:cover;border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 22px rgba(40,180,99,.18)}.tree{font-size:16px;font-weight:800;text-align:center;color:var(--green-dark)}
+.finish-card{min-height:100%;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center}.finish-score{font-size:30px;font-weight:900;color:var(--ink);line-height:1.4}.finish-score strong{color:var(--green-dark)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.top{grid-template-columns:86px 1fr;gap:16px}.badge-img{width:76px;height:76px}h1{font-size:28px}.selectors{grid-template-columns:1fr}.zh{font-size:34px}.word-card{font-size:28px}}
+@media(max-width:520px){body{padding:14px}.app{padding:18px}.top{grid-template-columns:1fr}.options{grid-template-columns:1fr}.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="top">
+    <div class="brand">
+      <img class="badge-img" src="assets/school-badge.jpg" alt="南京市拉萨路小学校徽">
+      <div class="school">南京市拉萨路小学</div>
+    </div>
+    <div class="top-copy">
+      <h1>百步英语记单词</h1>
+      <p class="subtitle">听音、辨词、拼写，完成每一轮练习。通过年级与主题筛选，逐步巩固小学阶段核心词汇。</p>
+    </div>
+  </section>
+
+  <section class="selectors">
+    <div class="select-box"><label for="grade">选择年级</label><select id="grade"><option value="all">全部核心词汇</option><option value="1-2">1-2年级 启蒙基础</option><option value="3">3年级 起点词汇</option><option value="4">4年级 校园生活</option><option value="5">5年级 习惯爱好</option><option value="6">6年级 主题拓展</option></select></div>
+    <div class="select-box"><label for="topic">选择主题</label><select id="topic"><option value="all">全部主题</option><option>家庭人物</option><option>学习用品</option><option>动物世界</option><option>水果蔬菜</option><option>颜色天气</option><option>食物饮料</option><option>服装身体</option><option>职业出行</option><option>校园运动</option><option>生活情绪</option></select></div>
+    <div class="select-box"><label for="round">每轮题量</label><select id="round"><option value="5">5题</option><option value="8" selected>8题</option><option value="10">10题</option><option value="15">15题</option></select></div>
+  </section>
+
+  <section class="layout">
+    <section class="panel">
+      <div class="question-type">
+        <button class="mode-btn active" data-mode="spell" onclick="setMode('spell')">单词拼写</button>
+        <button class="mode-btn" data-mode="listen" onclick="setMode('listen')">听音选单词</button>
+      </div>
+
+      <div class="question-head">
+        <div class="hint" id="hint">根据中文提示，拼出英文单词：</div>
+        <div class="zh" id="zhWord">猫</div>
+      </div>
+
+      <div class="word-card" id="wordCard">_ _ _</div>
+
+      <div class="answer-grid">
+        <div id="answerArea">
+          <input type="text" id="userInput" placeholder="输入英文单词" autocomplete="off" autocapitalize="off" enterkeyhint="go" spellcheck="false">
+        </div>
+        <div id="listenBox" class="options" style="display:none"></div>
+        <div class="actions">
+          <button class="btn-submit" onclick="checkAnswer()">提交答案</button>
+          <button class="btn-speak" onclick="speakWord()">听发音</button>
+        </div>
+      </div>
+      <div class="message" id="message"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel progress-row">
+        <span>本轮进度</span><span id="scoreText">0 / 0</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="panel tree-stage">
+        <img class="tree-img" src="assets/wuzitree.jpg" alt="拉小五子树">
+        <div class="tree" id="tree">五子树成长中</div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<script>
+const words = [
+{en:"cat",zh:"猫",grade:"1-2",topic:"动物世界"},{en:"dog",zh:"狗",grade:"1-2",topic:"动物世界"},{en:"duck",zh:"鸭子",grade:"1-2",topic:"动物世界"},{en:"rabbit",zh:"兔子",grade:"1-2",topic:"动物世界"},{en:"pig",zh:"猪",grade:"1-2",topic:"动物世界"},
+{en:"book",zh:"书",grade:"1-2",topic:"学习用品"},{en:"pen",zh:"钢笔",grade:"1-2",topic:"学习用品"},{en:"pencil",zh:"铅笔",grade:"1-2",topic:"学习用品"},{en:"ruler",zh:"直尺",grade:"1-2",topic:"学习用品"},{en:"rubber",zh:"橡皮",grade:"1-2",topic:"学习用品"},{en:"schoolbag",zh:"书包",grade:"1-2",topic:"学习用品"},
+{en:"apple",zh:"苹果",grade:"1-2",topic:"水果蔬菜"},{en:"banana",zh:"香蕉",grade:"1-2",topic:"水果蔬菜"},{en:"orange",zh:"橙子",grade:"1-2",topic:"水果蔬菜"},{en:"grape",zh:"葡萄",grade:"1-2",topic:"水果蔬菜"},{en:"mango",zh:"芒果",grade:"1-2",topic:"水果蔬菜"},
+{en:"red",zh:"红色",grade:"1-2",topic:"颜色天气"},{en:"blue",zh:"蓝色",grade:"1-2",topic:"颜色天气"},{en:"green",zh:"绿色",grade:"1-2",topic:"颜色天气"},{en:"yellow",zh:"黄色",grade:"1-2",topic:"颜色天气"},{en:"pink",zh:"粉红色",grade:"1-2",topic:"颜色天气"},{en:"white",zh:"白色",grade:"1-2",topic:"颜色天气"},{en:"black",zh:"黑色",grade:"1-2",topic:"颜色天气"},
+{en:"hello",zh:"你好",grade:"3",topic:"校园运动"},{en:"hi",zh:"喂，嗨",grade:"3",topic:"校园运动"},{en:"name",zh:"名字",grade:"3",topic:"校园运动"},{en:"boy",zh:"男孩",grade:"3",topic:"家庭人物"},{en:"girl",zh:"女孩",grade:"3",topic:"家庭人物"},{en:"friend",zh:"朋友",grade:"3",topic:"家庭人物"},
+{en:"mother",zh:"母亲，妈妈",grade:"3",topic:"家庭人物"},{en:"father",zh:"父亲，爸爸",grade:"3",topic:"家庭人物"},{en:"brother",zh:"哥哥，弟弟",grade:"3",topic:"家庭人物"},{en:"sister",zh:"姐姐，妹妹",grade:"3",topic:"家庭人物"},{en:"family",zh:"家庭，家人",grade:"3",topic:"家庭人物"},{en:"baby",zh:"婴儿",grade:"3",topic:"家庭人物"},{en:"grandpa",zh:"祖父，外祖父",grade:"3",topic:"家庭人物"},{en:"grandma",zh:"祖母，外祖母",grade:"3",topic:"家庭人物"},{en:"cousin",zh:"堂表兄弟姐妹",grade:"3",topic:"家庭人物"},
+{en:"car",zh:"小汽车，轿车",grade:"3",topic:"职业出行"},{en:"ball",zh:"球",grade:"3",topic:"校园运动"},{en:"cake",zh:"蛋糕",grade:"3",topic:"食物饮料"},{en:"toy",zh:"玩具",grade:"3",topic:"生活情绪"},{en:"sing",zh:"唱歌",grade:"3",topic:"校园运动"},{en:"dance",zh:"跳舞",grade:"3",topic:"校园运动"},{en:"draw",zh:"画画",grade:"3",topic:"校园运动"},
+{en:"school",zh:"学校",grade:"4",topic:"校园运动"},{en:"classroom",zh:"教室",grade:"4",topic:"校园运动"},{en:"window",zh:"窗户",grade:"4",topic:"校园运动"},{en:"blackboard",zh:"黑板",grade:"4",topic:"校园运动"},{en:"chair",zh:"椅子",grade:"4",topic:"校园运动"},{en:"desk",zh:"课桌",grade:"4",topic:"校园运动"},{en:"library",zh:"图书馆",grade:"4",topic:"校园运动"},
+{en:"English",zh:"英语",grade:"4",topic:"校园运动"},{en:"Maths",zh:"数学",grade:"4",topic:"校园运动"},{en:"Music",zh:"音乐",grade:"4",topic:"校园运动"},{en:"Art",zh:"美术",grade:"4",topic:"校园运动"},{en:"Science",zh:"科学",grade:"4",topic:"校园运动"},{en:"playground",zh:"操场",grade:"4",topic:"校园运动"},
+{en:"breakfast",zh:"早餐",grade:"4",topic:"食物饮料"},{en:"lunch",zh:"午餐",grade:"4",topic:"食物饮料"},{en:"dinner",zh:"晚餐",grade:"4",topic:"食物饮料"},{en:"bed",zh:"床",grade:"4",topic:"生活情绪"},{en:"Sunday",zh:"星期天",grade:"4",topic:"生活情绪"},{en:"Monday",zh:"星期一",grade:"4",topic:"生活情绪"},{en:"Friday",zh:"星期五",grade:"4",topic:"生活情绪"},
+{en:"football",zh:"足球",grade:"4",topic:"校园运动"},{en:"basketball",zh:"篮球",grade:"4",topic:"校园运动"},{en:"robot",zh:"机器人",grade:"4",topic:"生活情绪"},{en:"doll",zh:"玩具娃娃",grade:"4",topic:"生活情绪"},
+{en:"weather",zh:"天气",grade:"4",topic:"颜色天气"},{en:"sunny",zh:"晴朗的",grade:"4",topic:"颜色天气"},{en:"rainy",zh:"多雨的",grade:"4",topic:"颜色天气"},{en:"windy",zh:"风大的",grade:"4",topic:"颜色天气"},{en:"cloudy",zh:"多云的",grade:"4",topic:"颜色天气"},{en:"warm",zh:"温暖的",grade:"4",topic:"颜色天气"},{en:"cold",zh:"寒冷的",grade:"4",topic:"颜色天气"},
+{en:"spring",zh:"春天",grade:"4",topic:"颜色天气"},{en:"summer",zh:"夏天",grade:"4",topic:"颜色天气"},{en:"autumn",zh:"秋天",grade:"4",topic:"颜色天气"},{en:"winter",zh:"冬天",grade:"4",topic:"颜色天气"},{en:"coat",zh:"外套",grade:"4",topic:"服装身体"},{en:"skirt",zh:"半身裙",grade:"4",topic:"服装身体"},{en:"dress",zh:"连衣裙",grade:"4",topic:"服装身体"},{en:"shirt",zh:"衬衫",grade:"4",topic:"服装身体"},{en:"trousers",zh:"裤子",grade:"4",topic:"服装身体"},
+{en:"eye",zh:"眼睛",grade:"4",topic:"服装身体"},{en:"ear",zh:"耳朵",grade:"4",topic:"服装身体"},{en:"nose",zh:"鼻子",grade:"4",topic:"服装身体"},{en:"mouth",zh:"嘴",grade:"4",topic:"服装身体"},{en:"arm",zh:"手臂",grade:"4",topic:"服装身体"},{en:"leg",zh:"腿",grade:"4",topic:"服装身体"},
+{en:"habit",zh:"习惯",grade:"5",topic:"生活情绪"},{en:"listen",zh:"听",grade:"5",topic:"校园运动"},{en:"tidy",zh:"整洁的",grade:"5",topic:"生活情绪"},{en:"healthy",zh:"健康的",grade:"5",topic:"生活情绪"},{en:"often",zh:"时常",grade:"5",topic:"生活情绪"},{en:"never",zh:"从不",grade:"5",topic:"生活情绪"},
+{en:"worried",zh:"担心的",grade:"5",topic:"生活情绪"},{en:"excited",zh:"激动的",grade:"5",topic:"生活情绪"},{en:"tired",zh:"疲倦的",grade:"5",topic:"生活情绪"},{en:"hungry",zh:"饥饿的",grade:"5",topic:"生活情绪"},{en:"thirsty",zh:"口渴的",grade:"5",topic:"生活情绪"},{en:"happy",zh:"快乐的",grade:"5",topic:"生活情绪"},
+{en:"hobby",zh:"业余爱好",grade:"5",topic:"校园运动"},{en:"gift",zh:"礼物",grade:"5",topic:"生活情绪"},{en:"paint",zh:"用颜料画",grade:"5",topic:"校园运动"},{en:"swim",zh:"游泳",grade:"5",topic:"校园运动"},{en:"climb",zh:"攀登",grade:"5",topic:"校园运动"},{en:"jump",zh:"跳",grade:"5",topic:"校园运动"},
+{en:"watch",zh:"观看",grade:"5",topic:"生活情绪"},{en:"visit",zh:"拜访",grade:"5",topic:"家庭人物"},{en:"chat",zh:"闲聊",grade:"5",topic:"家庭人物"},{en:"piano",zh:"钢琴",grade:"5",topic:"校园运动"},{en:"always",zh:"总是",grade:"5",topic:"生活情绪"},{en:"usually",zh:"通常",grade:"5",topic:"生活情绪"},{en:"wonderful",zh:"精彩的",grade:"5",topic:"生活情绪"},
+{en:"driver",zh:"司机",grade:"6",topic:"职业出行"},{en:"nurse",zh:"护士",grade:"6",topic:"职业出行"},{en:"teacher",zh:"教师",grade:"6",topic:"职业出行"},{en:"doctor",zh:"医生",grade:"6",topic:"职业出行"},{en:"farmer",zh:"农民",grade:"6",topic:"职业出行"},{en:"cook",zh:"厨师",grade:"6",topic:"职业出行"},{en:"worker",zh:"工人",grade:"6",topic:"职业出行"},{en:"hospital",zh:"医院",grade:"6",topic:"职业出行"},{en:"train",zh:"火车",grade:"6",topic:"职业出行"},{en:"taxi",zh:"出租车",grade:"6",topic:"职业出行"},
+{en:"milk",zh:"牛奶",grade:"6",topic:"食物饮料"},{en:"egg",zh:"鸡蛋",grade:"6",topic:"食物饮料"},{en:"tomato",zh:"番茄",grade:"6",topic:"水果蔬菜"},{en:"potato",zh:"土豆",grade:"6",topic:"水果蔬菜"},{en:"chicken",zh:"鸡肉",grade:"6",topic:"食物饮料"},{en:"soup",zh:"汤",grade:"6",topic:"食物饮料"},{en:"bread",zh:"面包",grade:"6",topic:"食物饮料"},{en:"juice",zh:"果汁",grade:"6",topic:"食物饮料"},{en:"noodle",zh:"面条",grade:"6",topic:"食物饮料"},{en:"sandwich",zh:"三明治",grade:"6",topic:"食物饮料"},
+{en:"water",zh:"水",grade:"6",topic:"生活情绪"},{en:"road",zh:"道路",grade:"6",topic:"职业出行"},{en:"safety",zh:"安全",grade:"6",topic:"生活情绪"},{en:"bus",zh:"公共汽车",grade:"6",topic:"职业出行"},{en:"stop",zh:"停止",grade:"6",topic:"职业出行"},{en:"wait",zh:"等待",grade:"6",topic:"职业出行"},{en:"left",zh:"左边",grade:"6",topic:"职业出行"},{en:"right",zh:"右边",grade:"6",topic:"职业出行"},{en:"safe",zh:"安全的",grade:"6",topic:"生活情绪"},
+{en:"animal",zh:"动物",grade:"6",topic:"动物世界"},{en:"bear",zh:"熊",grade:"6",topic:"动物世界"},{en:"lion",zh:"狮子",grade:"6",topic:"动物世界"},{en:"monkey",zh:"猴子",grade:"6",topic:"动物世界"},{en:"tiger",zh:"老虎",grade:"6",topic:"动物世界"},{en:"panda",zh:"大熊猫",grade:"6",topic:"动物世界"},{en:"elephant",zh:"大象",grade:"6",topic:"动物世界"},{en:"fish",zh:"鱼",grade:"6",topic:"动物世界"},{en:"zoo",zh:"动物园",grade:"6",topic:"动物世界"},{en:"farm",zh:"农场",grade:"6",topic:"动物世界"}
+];
+
+let pool=[], current=0, score=0, mode="spell", selected=[];
+let attempts=0, revealed=false, finished=false;
+const $=id=>document.getElementById(id);
+
+function shuffle(arr){return arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
+function filterPool(){
+  const grade=$("grade").value, topic=$("topic").value;
+  pool=words.filter(w=>(grade==="all"||w.grade===grade)&&(topic==="all"||w.topic===topic));
+  if(pool.length<4) pool=words.slice();
+}
+function startRound(){
+  filterPool();
+  const n=Math.min(Number($("round").value),pool.length);
+  pool=shuffle(pool).slice(0,n);
+  current=0;score=0;selected=[];attempts=0;revealed=false;finished=false;renderQuestion();updateProgress();
+}
+function setMode(next){
+  mode=next;
+  document.querySelectorAll(".mode-btn").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+  $("hint").innerText=mode==="spell"?"根据中文提示，拼出英文单词：":"听发音，选择听到的单词：";
+  renderQuestion();
+}
+function renderQuestion(){
+  const w=pool[current];
+  attempts=0;revealed=false;
+  $("zhWord").innerText=w.zh;
+  $("message").innerText="";$("message").className="message";
+  $("answerArea").style.display=mode==="spell"?"block":"none";
+  $("listenBox").style.display=mode==="listen"?"grid":"none";
+  if(mode==="spell"){
+    $("userInput").value="";
+    $("userInput").disabled=false;
+    $("wordCard").innerText="_ ".repeat(w.en.length);
+    setTimeout(()=>$("userInput").focus(),50);
+  }else{
+    $("wordCard").innerText="点击按钮听读音";
+    const others=shuffle(words.filter(x=>x.en!==w.en)).slice(0,3);
+    selected=shuffle([w,...others]);
+    $("listenBox").innerHTML=selected.map(x=>`<button class="option" data-en="${x.en}" onclick="chooseOption(this)">${x.en}</button>`).join("");
+  }
+}
+function checkAnswer(){
+  const w=pool[current];
+  if(mode==="spell"){
+    const input=$("userInput").value.trim().toLowerCase();
+    if(!input) return;
+    if(input===w.en.toLowerCase()) answerGood();else answerBad(w);
+  }
+}
+function chooseOption(btn){
+  const w=pool[current];
+  if(revealed) return;
+  attempts++;
+  document.querySelectorAll(".option").forEach(b=>{if(b.dataset.en===w.en)b.classList.add("good")});
+  if(btn.dataset.en===w.en){answerGood();return;}
+  btn.classList.add("bad");
+  revealAnswer(w);
+}
+function answerGood(){
+  score++;
+  const w=pool[current];
+  $("message").classList.add("good");$("message").innerText="答对了，继续加油！";
+  if(mode==="spell")$("wordCard").innerText=w.en;
+  updateProgress();
+  setTimeout(next,1300);
+}
+function answerBad(w){
+  attempts++;
+  if(attempts>=2){revealAnswer(w);return;}
+  $("message").classList.remove("good");$("message").classList.add("bad");
+  $("message").innerText="拼写不对，再听一次试试！";
+}
+function revealAnswer(w){
+  revealed=true;
+  $("userInput").disabled=true;
+  $("wordCard").innerText=w.en;
+  $("message").classList.remove("good");$("message").classList.add("bad");
+  $("message").innerText=`正确答案：${w.en}，跟读一遍后继续。`;
+  setTimeout(next,1800);
+}
+function next(){
+  current++;
+  if(current>=pool.length){finishRound();return;}
+  renderQuestion();
+}
+function updateProgress(){
+  $("scoreText").innerText=`${score} / ${pool.length}`;
+  $("progressFill").style.width=`${Math.min(100,score/pool.length*100)}%`;
+  $("tree").innerText=score>=pool.length?"本轮完成":"五子树成长中";
+}
+function finishRound(){
+  finished=true;
+  const pct=Math.round(score/pool.length*100);
+  $("zhWord").innerText="本轮完成";
+  $("wordCard").innerHTML=`<span class="finish-score">答对 <strong>${score}/${pool.length}</strong> 题 · ${pct} 分</span>`;
+  $("message").classList.add("good");
+  $("message").innerText=pct>=80?"表现很好，继续保持！":"别灰心，再练一轮会更熟练。";
+  $("answerArea").style.display="none";$("listenBox").style.display="none";
+}
+function speakWord(){
+  const w=pool[current];if(!w||finished)return;
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(w.en);u.lang='en-US';u.rate=0.78;window.speechSynthesis.speak(u);
+  }else{alert("您的浏览器不支持语音功能哦");}
+}
+$("userInput").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer()});
+["grade","topic","round"].forEach(id=>$(id).addEventListener("change",startRound));
+startRound();
+</script>
+</body>
+</html>
